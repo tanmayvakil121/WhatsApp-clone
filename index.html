@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ChatWave – WhatsApp-style chat</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <nav id="rail" aria-label="Main">
+    <svg class="logo" viewBox="0 0 48 48" aria-label="ChatWave logo" role="img">
+      <path d="M8 6h32a6 6 0 016 6v20a6 6 0 01-6 6H22L10 46v-8H8a6 6 0 01-6-6V12a6 6 0 016-6z" fill="#25d366"/>
+      <path d="M10 23q5-10 10 0t10 0t9-2" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+    </svg>
+    <button data-view="chats" class="active">💬<span>Chats</span></button>
+    <button data-view="status">⭕<span>Status</span></button>
+    <button data-view="communities">👥<span>Communities</span></button>
+    <button data-view="settings">⚙️<span>Settings</span></button>
+    <button id="themeBtn">🌓<span>Theme</span></button>
+    <button id="profileBtn" title="Profile settings"><i class="avatar" id="myAvatar"></i><span id="myName"></span></button>
+  </nav>
+
+  <aside id="sidebar">
+    <header>
+      <h1 id="viewTitle">Chats</h1>
+      <div>
+        <button id="newChatBtn" title="New chat">➕</button>
+        <button id="newGroupBtn" title="New group">👥</button>
+      </div>
+    </header>
+    <input id="search" type="search" placeholder="Search contacts or messages" aria-label="Search">
+    <ul id="list"></ul>
+  </aside>
+
+  <main id="chat">
+    <div id="empty">
+      <h2>ChatWave</h2>
+      <p>Select a chat to start. This is a local demo: replies are simulated and nothing is sent over the internet.</p>
+    </div>
+    <section id="conversation" hidden>
+      <header>
+        <button id="backBtn" title="Back">←</button>
+        <i class="avatar" id="chatAvatar"></i>
+        <div class="who"><strong id="chatName"></strong><small id="chatStatus"></small></div>
+        <button id="findBtn" title="Search in chat">🔍</button>
+        <button id="wallBtn" title="Chat background">🎨</button>
+        <button id="clearBtn" title="Clear chat">🧹</button>
+      </header>
+      <input id="findInput" type="search" placeholder="Search in this chat" hidden>
+      <div id="messages" aria-live="polite"></div>
+      <div id="emojiPanel" hidden></div>
+      <form id="composer">
+        <button type="button" id="emojiBtn" title="Emoji">😊</button>
+        <button type="button" id="attachBtn" title="Attach">📎</button>
+        <input type="file" id="fileInput" hidden>
+        <input id="msgInput" placeholder="Type a message" autocomplete="off" aria-label="Message">
+        <button class="send" title="Send">➤</button>
+      </form>
+    </section>
+  </main>
+</div>
+<dialog id="modal"></dialog>
+<script src="script.js"></script>
+</body>
+</html>
